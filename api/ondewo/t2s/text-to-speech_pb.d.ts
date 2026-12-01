@@ -416,6 +416,20 @@ export class StreamingSynthesizeResponse extends jspb.Message {
     getSampleRate(): number;
     setSampleRate(value: number): StreamingSynthesizeResponse;
 
+    hasTextStartChar(): boolean;
+    clearTextStartChar(): void;
+    getTextStartChar(): number | undefined;
+    setTextStartChar(value: number): StreamingSynthesizeResponse;
+
+    hasTextEndChar(): boolean;
+    clearTextEndChar(): void;
+    getTextEndChar(): number | undefined;
+    setTextEndChar(value: number): StreamingSynthesizeResponse;
+    clearWordTimingsList(): void;
+    getWordTimingsList(): Array<WordTiming>;
+    setWordTimingsList(value: Array<WordTiming>): StreamingSynthesizeResponse;
+    addWordTimings(value?: WordTiming, index?: number): WordTiming;
+
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): StreamingSynthesizeResponse.AsObject;
     static toObject(includeInstance: boolean, msg: StreamingSynthesizeResponse): StreamingSynthesizeResponse.AsObject;
@@ -436,6 +450,47 @@ export namespace StreamingSynthesizeResponse {
         config?: RequestConfig.AsObject,
         normalizedText: string,
         sampleRate: number,
+        textStartChar?: number,
+        textEndChar?: number,
+        wordTimingsList: Array<WordTiming.AsObject>,
+    }
+}
+
+export class WordTiming extends jspb.Message { 
+    getWord(): string;
+    setWord(value: string): WordTiming;
+    getStartTimeInS(): number;
+    setStartTimeInS(value: number): WordTiming;
+    getEndTimeInS(): number;
+    setEndTimeInS(value: number): WordTiming;
+
+    hasTextStartChar(): boolean;
+    clearTextStartChar(): void;
+    getTextStartChar(): number | undefined;
+    setTextStartChar(value: number): WordTiming;
+
+    hasTextEndChar(): boolean;
+    clearTextEndChar(): void;
+    getTextEndChar(): number | undefined;
+    setTextEndChar(value: number): WordTiming;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): WordTiming.AsObject;
+    static toObject(includeInstance: boolean, msg: WordTiming): WordTiming.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: WordTiming, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): WordTiming;
+    static deserializeBinaryFromReader(message: WordTiming, reader: jspb.BinaryReader): WordTiming;
+}
+
+export namespace WordTiming {
+    export type AsObject = {
+        word: string,
+        startTimeInS: number,
+        endTimeInS: number,
+        textStartChar?: number,
+        textEndChar?: number,
     }
 }
 
